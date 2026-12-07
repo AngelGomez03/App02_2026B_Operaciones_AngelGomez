@@ -73,7 +73,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="60dp"
-        android:layout_marginTop="152dp"
+        android:layout_marginTop="64dp"
         android:contentDescription="@string/boton_sumar"
         android:onClick="sumar"
         app:layout_constraintStart_toStartOf="parent"
@@ -85,7 +85,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="44dp"
-        android:layout_marginTop="140dp"
+        android:layout_marginTop="52dp"
         android:contentDescription="@string/boton_restar"
         android:importantForAccessibility="no"
         android:onClick="restar"
@@ -97,7 +97,7 @@
         android:id="@+id/btMultiplicar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="140dp"
+        android:layout_marginTop="52dp"
         android:contentDescription="@string/boton_multiplicar"
         android:onClick="multiplicar"
         app:layout_constraintEnd_toEndOf="parent"
@@ -161,26 +161,5 @@
         app:layout_constraintTop_toBottomOf="@+id/btExponenciar"
         app:layout_constraintVertical_bias="0.0"
         app:srcCompat="@drawable/volver" />
-
-    <TextView
-        android:id="@+id/tvResultado"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="40dp"
-        android:layout_marginTop="68dp"
-        android:text="@string/resultado"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvValor2" />
-
-    <EditText
-        android:id="@+id/etResultado"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:ems="10"
-        android:importantForAutofill="no"
-        android:inputType="numberSigned"
-        tools:ignore="LabelFor,MissingConstraints,SpeakableTextPresentCheck,TouchTargetSizeCheck"
-        tools:layout_editor_absoluteX="167dp"
-        tools:layout_editor_absoluteY="312dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

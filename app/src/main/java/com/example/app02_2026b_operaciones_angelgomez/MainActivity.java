@@ -1,5 +1,6 @@
 package com.example.app02_2026b_operaciones_angelgomez;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
@@ -10,7 +11,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
-    private EditText etValor1, etValor2, etResultado;
+    private EditText etValor1, etValor2;
     private ImageButton btSumar, btResta, btMultiplicar, btDividir, btExponenciar, btBorrar, btSalir;
 
     @Override
@@ -20,7 +21,6 @@ public class MainActivity extends AppCompatActivity {
 
         etValor1 = (EditText) findViewById(R.id.etValor1);
         etValor2 = (EditText) findViewById(R.id.etValor2);
-        etResultado = (EditText) findViewById(R.id.etResultado);
         btSumar = (ImageButton) findViewById(R.id.btSumar);
         btResta = (ImageButton) findViewById(R.id.btResta);
         btMultiplicar = (ImageButton) findViewById(R.id.btMultiplicar);
@@ -39,7 +39,7 @@ public class MainActivity extends AppCompatActivity {
             double n1 = Double.parseDouble(valor1);
             double n2 = Double.parseDouble(valor2);
             double suma = n1 + n2;
-            etResultado.setText(String.valueOf(suma));
+            enviarOperacion("El resultado de la SUMA es: ", "" + String.valueOf(suma));
         }
     }
 
@@ -52,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
             double n1 = Double.parseDouble(valor1);
             double n2 = Double.parseDouble(valor2);
             double resta = n1 - n2;
-            etResultado.setText(String.valueOf(resta));
+            enviarOperacion("El resultado de la RESTA es: ", "" + String.valueOf(resta));
         }
     }
 
@@ -65,7 +65,7 @@ public class MainActivity extends AppCompatActivity {
             double n1 = Double.parseDouble(valor1);
             double n2 = Double.parseDouble(valor2);
             double multiplicacion = n1 * n2;
-            etResultado.setText(String.valueOf(multiplicacion));
+            enviarOperacion("El resultado de la MULTIPLICACION es: ", "" + String.valueOf(multiplicacion));
         }
     }
 
@@ -81,7 +81,7 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(this, "no se puede dividir entre 0", Toast.LENGTH_LONG).show();
             } else {
                 double division = n1 / n2;
-                etResultado.setText(String.valueOf(division));
+                enviarOperacion("El resultado de la DIVISION es: ", "" + String.valueOf(division));
             }
         }
     }
@@ -95,14 +95,20 @@ public class MainActivity extends AppCompatActivity {
             double n1 = Double.parseDouble(valor1);
             double n2 = Double.parseDouble(valor2);
             double potencia = Math.pow(n1, n2);
-            etResultado.setText(String.valueOf(potencia));
+            enviarOperacion("El resultado de la POTENCIA es: ", "" + String.valueOf(potencia));
         }
+    }
+
+    public void enviarOperacion(String cab, String res) {
+        Intent resulta = new Intent(getApplicationContext(), MainActivity2.class);
+        resulta.putExtra("Cabecera", cab);
+        resulta.putExtra("Resultado", res);
+        startActivity(resulta);
     }
 
     public void borrar(View view) {
         etValor1.setText("");
         etValor2.setText("");
-        etResultado.setText("");
         btSumar.setEnabled(true);
         btResta.setEnabled(true);
         btMultiplicar.setEnabled(true);
