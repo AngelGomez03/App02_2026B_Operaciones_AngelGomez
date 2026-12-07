@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">App02_2026B_Operaciones_AngelGomez</string>
+    <string name="operaciones">Operaciones</string>
+    <string name="primer_valor">primer valor</string>
+    <string name="segundo_valor">Segundo valor</string>
+    <string name="boton_sumar">boton_sumar</string>
+    <string name="boton_restar">boton_restar</string>
+    <string name="boton_multiplicar">boton_multiplicar</string>
+    <string name="boton_dividir">boton_dividir</string>
+    <string name="boton_exponenciar">boton_exponenciar</string>
+    <string name="boton_borrar">boton_borrar</string>
+    <string name="todo">TODO</string>
+    <string name="boton_regresar">boton_regresar</string>
+    <string name="resultado">Resultado</string>
+</resources>
